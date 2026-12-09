@@ -102,8 +102,5 @@ Run it in the background if you can. If the computer struggles, set `"render_job
 - Tell them the file: `bounce/clips/<name>/out.mp4` (1080x1920, ready for YouTube Shorts / TikTok). Open the
   folder for them if you can.
 - Say what you checked (the pictures) and what you could not (you can't hear it): ask them to listen to the voice.
-- **Music (optional):** without a music file, a soft background bed is made automatically. For real music: free
-  instrumental tracks from the YouTube Audio Library (studio.youtube.com -> Audio library) or pixabay.com/music.
-  Save it as `bounce/clips/<name>/audio/music.mp3` (no singing!), then run `python make_video.py post <name>` (a
-  few seconds; it only redoes the sound and captions).
+- **Music (optional):** by default the classic *"In This Town"* background theme (`assets/music/in_this_town_bg.mp3`) is mixed under the voice, and every finished clip is sped up **1.2x** (`video_speed` in `settings.json`, or `--speed 1.0` to disable) for authentic fast Shorts pacing. To use custom music, save an instrumental as `bounce/clips/<name>/audio/music.mp3`, then run `python make_video.py post <name>`.
 - Want changes? Small sound/caption changes: `post`. Picture changes: edit plan.json, `check`, then `final` again.

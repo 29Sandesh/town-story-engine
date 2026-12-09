@@ -1,6 +1,6 @@
 ﻿"""Even-paced local narration + exact word timings.
 
-    python audio_tools/narrate.py script.txt <clip_dir> [voice=am_puck] [words_per_second=3.2]
+    python audio_tools/narrate.py script.txt <clip_dir> [voice=am_eric] [words_per_second=3.2]
 
 Why not read the whole script in one go: the voice model then rushes some stretches and adds uneven pauses,
 and the old pipeline sped the result up a further 20%. Here every sentence is generated on its own at one
@@ -204,7 +204,7 @@ def fill(T, toks, dur):
 
 def main():
     script_path, clip = sys.argv[1], sys.argv[2]
-    voice = sys.argv[3] if len(sys.argv) > 3 else "am_puck"
+    voice = sys.argv[3] if len(sys.argv) > 3 else "am_eric"
     pace = float(sys.argv[4]) if len(sys.argv) > 4 else 3.2
     from kokoro_onnx import Kokoro
     cache = os.path.join(os.path.expanduser("~"), ".cache", "kokoro")

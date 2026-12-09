@@ -8,7 +8,7 @@ describe the idea; **Google Antigravity writes it, stages it, voices it and rend
 
 ## 🎬 60-Second Demo Video ("In This Town, Saying Your Name Makes You Drop Flat!")
 
-Watch a full **60-second vertical (9:16) Roblox-style story short**, rendered locally in **Blender 5.3** with the bundled cast, spring-physics animation, school/cafeteria/park/bedroom/driveway sets, foley footsteps, SFX, narration, and Fredoka Bold one-word captions:
+Watch a full **vertical (9:16) Roblox-style story short** (60-second story finished at **1.2x viral Shorts speed (~49s)**), rendered locally in **Blender 5.3** with the bundled cast, spring-physics animation, school/cafeteria/park/bedroom/driveway sets, foley footsteps, SFX, the classic *"In This Town"* background theme, a youthful 22yo-style narrator voice, and Fredoka Bold one-word captions:
 
 <p align="center">
   <a href="docs/demo/town-story-60s.mp4"><img src="docs/demo/town-story-preview.gif" alt="Preview of the 60s Town Story Engine Short (click to watch with sound)" width="300"></a>
@@ -61,7 +61,7 @@ Your finished video appears at `bounce/clips/<name>/out.mp4` (1080x1920, ready f
 |---|---|---|
 | the brain (script, staging) | (needs Antigravity Pro) | Antigravity API key also works in Google Antigravity |
 | voice | **Microsoft voices** via edge-tts: free, no account | **Kokoro**: free, offline, runs on your PC · **ElevenLabs**: best quality, free plan ~10 min/month, then paid |
-| music | a soft background bed is made for you | drop any instrumental in `audio/music.mp3` (free: YouTube Audio Library, pixabay.com/music) |
+| music | classic *"In This Town"* background theme bundled (`assets/music/in_this_town_bg.mp3`) | override per clip by dropping any instrumental in `audio/music.mp3` |
 | drawing the video | **Blender** (free) | |
 | characters | 33 included; mix and match into new ones | any Roblox item with a free Roblox API key ([CHARACTERS.md](CHARACTERS.md)) |
 

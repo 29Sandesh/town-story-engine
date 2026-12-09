@@ -23,13 +23,15 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import settings  # noqa: E402
 
-DEFAULT_VOICE = {"edge": "en-US-AndrewNeural", "kokoro": "am_puck", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
+DEFAULT_VOICE = {"edge": "en-US-GuyNeural", "kokoro": "am_eric", "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ"}
 SOME_VOICES = {
-    "edge": ["en-US-AndrewNeural (young man, default)", "en-US-BrianNeural (relaxed man)",
+    "edge": ["en-US-GuyNeural (22yo young narrator, default)", "en-US-SteffanNeural (young man)",
+             "en-US-AndrewNeural (storyteller man)", "en-US-BrianNeural (relaxed man)",
              "en-US-ChristopherNeural (deep man)", "en-US-EricNeural (bright man)", "en-US-AvaNeural (young woman)",
              "en-US-JennyNeural (friendly woman)", "en-US-AnaNeural (kid girl)", "en-GB-RyanNeural (British man)",
              "...all of them: python -m edge_tts --list-voices"],
-    "kokoro": ["am_puck (young man, default)", "am_michael (man)", "am_adam (deep man)", "am_echo (man)",
+    "kokoro": ["am_eric (22yo young man, default)", "am_liam (young man)", "am_puck (storyteller man)",
+               "am_michael (man)", "am_adam (deep man)", "am_echo (man)",
                "af_heart (woman)", "af_bella (woman)", "af_nicole (soft woman)", "bm_george (British man)"],
     "elevenlabs": ["TX3LPaxmHKxFdv7VOQHJ (Liam, default)", "pNInz6obpgDQGcFmaJgB (Adam)",
                    "ErXwobaYiN019PkySvjV (Antoni)", "...or paste any voice id from elevenlabs.io/app/voice-library"],
@@ -41,11 +43,14 @@ KOKORO_FILES = {
 }
 
 
-def edge(text, voice, speed, out_dir):
+def edge(text, voice, speed, out_dir, pitch=None):
     import edge_tts
     rate = "%+d%%" % round((speed - 1.0) * 100)
     path = os.path.join(out_dir, "vo_raw.mp3")
-    asyncio.run(edge_tts.Communicate(text, voice, rate=rate).save(path))
+    kw = {"rate": rate}
+    if pitch and "Multilingual" not in voice:
+        kw["pitch"] = pitch
+    asyncio.run(edge_tts.Communicate(text, voice, **kw).save(path))
     if os.path.getsize(path) < 2000:
         raise RuntimeError("Microsoft sent back an empty voice file")
     return path
@@ -114,7 +119,10 @@ def make(clip, provider=None, voice=None, speed=None):
         v = (voice or cfg.get(p + "_voice")) if i == 0 else cfg.get(p + "_voice")
         v = (v or DEFAULT_VOICE[p]).split(" ")[0]
         try:
-            path = PROVIDERS[p](text, v, speed, out_dir)
+            if p == "edge":
+                path = PROVIDERS[p](text, v, speed, out_dir, cfg.get("edge_pitch", "+13Hz"))
+            else:
+                path = PROVIDERS[p](text, v, speed, out_dir)
             print("voice made with %s (%s) -> %s" % (p, v, path))
             return path
         except Exception as e:  # noqa: BLE001  (try the next free one)

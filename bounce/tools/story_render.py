@@ -33,7 +33,8 @@ ap.add_argument("--only-post", action="store_true")
 ap.add_argument("--ambience", action="store_true", help="add per-set ambience beds (off by default: user 2026-11-18)")
 ap.add_argument("--jobs", type=int, default=3, help="segments rendered at the same time")
 ap.add_argument("--grade", default="vivid", help="colour grade preset from grade.py, or none")
-ap.add_argument("--music-db", default="21", help="music bed level under the voice, dB")
+ap.add_argument("--music-db", default="18", help="music bed level under the voice, dB")
+ap.add_argument("--speed", type=float, default=None, help="final playback speedup multiplier (default: settings.json video_speed or 1.2)")
 args = ap.parse_args()
 clip = os.path.abspath(args.clip)
 
@@ -125,6 +126,24 @@ post.sheet(fdir, clip, FPS, per=FPS * 3, cols=8, w=120)
 silent = os.path.join(clip, "silent.mp4")
 post.encode(fdir, silent, FPS)
 out = os.path.join(clip, "out.mp4")
-subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", os.path.join(clip, "audio", "final_audio.wav"),
-                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", out], check=True)
+speed = args.speed
+if speed is None:
+    try:
+        sys.path.insert(0, ROOT)
+        import settings as _settings  # noqa: E402
+        speed = float(_settings.load().get("video_speed", 1.2))
+    except Exception:
+        speed = 1.2
+af_final = os.path.join(clip, "audio", "final_audio.wav")
+if abs(speed - 1.0) > 0.01:
+    subprocess.run([
+        "ffmpeg", "-v", "error", "-y", "-i", silent, "-i", af_final,
+        "-filter_complex", "[0:v]setpts=PTS/%.4f[v];[1:a]atempo=%.4f[a]" % (speed, speed),
+        "-map", "[v]", "-map", "[a]", "-r", str(FPS),
+        "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "17", "-preset", "medium",
+        "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out,
+    ], check=True)
+else:
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", silent, "-i", af_final,
+                    "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", "-shortest", out], check=True)
 print("done ->", out)
