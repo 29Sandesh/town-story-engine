@@ -1,4 +1,4 @@
-﻿"""Shared settings: settings.json (your choices), keys.env (your private keys), and where Blender is.
+"""Shared settings: settings.json (your choices), keys.env (your private keys), and where Blender is.
 
 settings.json and keys.env live next to this file. Both are optional: anything missing uses the defaults below.
 keys.env is never uploaded anywhere by these tools and is listed in .gitignore.
@@ -14,7 +14,7 @@ SETTINGS = os.path.join(ROOT, "settings.json")
 KEYS = os.path.join(ROOT, "keys.env")
 
 DEFAULTS = {
-    "voice": {"provider": "edge", "speed": 1.1,
+    "voice": {"provider": "kokoro", "speed": 1.1,
               "edge_voice": "en-US-AndrewNeural", "kokoro_voice": "am_puck", "elevenlabs_voice": "TX3LPaxmHKxFdv7VOQHJ"},
     "blender": "",
     "render_jobs": 3,
